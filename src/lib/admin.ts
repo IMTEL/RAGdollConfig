@@ -377,3 +377,12 @@ export function useAdminAction() {
 export function adminPath(...segments: string[]): string {
   return segments.map(encodeURIComponent).join("/");
 }
+
+/** Read-only list of ragdoll-admin members; 502/503 when Keycloak is unavailable. */
+export function useAdminAdmins() {
+  return useQuery({
+    queryKey: adminKeys.admins,
+    queryFn: fetchAdmins,
+    retry: false,
+  });
+}
