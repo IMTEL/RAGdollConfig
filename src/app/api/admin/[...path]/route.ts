@@ -59,6 +59,8 @@ async function forward(
       method,
       url: target,
       data,
+      // Never re-send the bearer token to wherever a redirect points.
+      maxRedirects: 0,
       headers: {
         Authorization: `Bearer ${sessionToken}`,
         Accept: "application/json",
@@ -71,6 +73,13 @@ async function forward(
     return NextResponse.json(upstream.data, { status: upstream.status });
   } catch (error) {
     if (axios.isAxiosError(error) && error.response) {
+      if (error.response.status >= 300 && error.response.status < 400) {
+        console.error(`Admin request redirected (${method} /admin/${path[0]})`);
+        return NextResponse.json(
+          { error: "Admin request failed" },
+          { status: 502 }
+        );
+      }
       return NextResponse.json(error.response.data ?? null, {
         status: error.response.status,
       });

@@ -69,6 +69,8 @@ export interface AgentUIState {
   hybridSearchAlpha: number;
   contextAwareRetrieval: boolean;
   knowledgeScope: KnowledgeScope;
+  /** Set by an administrator; blocks chat and new access keys. Read-only. */
+  disabledByAdmin: boolean;
 }
 
 export function defaultAgent(): AgentUIState {
@@ -104,6 +106,7 @@ export function defaultAgent(): AgentUIState {
     hybridSearchAlpha: 0.75,
     contextAwareRetrieval: true,
     knowledgeScope: "documents_first",
+    disabledByAdmin: false,
   };
 }
 
@@ -191,6 +194,8 @@ interface DatabaseAgent {
   hybrid_search_alpha?: number;
   context_aware_retrieval?: boolean;
   knowledge_scope?: KnowledgeScope;
+  /** Only an administrator can change this; the update route ignores it. */
+  disabled_by_admin?: boolean;
 }
 
 /** Body for agent create/update: may carry a pasted provider key. */
@@ -201,6 +206,7 @@ type AgentWriteBody = Omit<
   | "has_embedding_api_key"
   | "llm_api_key_invalid"
   | "embedding_api_key_invalid"
+  | "disabled_by_admin"
 > & {
   llm_api_key: string;
   embedding_api_key: string;
@@ -315,6 +321,7 @@ export const agentsClient = {
           hybridSearchAlpha: agent.hybrid_search_alpha ?? 0.75,
           contextAwareRetrieval: agent.context_aware_retrieval ?? true,
           knowledgeScope: agent.knowledge_scope ?? "documents_first",
+          disabledByAdmin: agent.disabled_by_admin ?? false,
         }) as AgentUIState
     );
   },

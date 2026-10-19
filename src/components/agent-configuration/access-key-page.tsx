@@ -9,9 +9,14 @@ import { useEffect, useState } from "react";
 
 export interface AccessKeyPageProps {
   agentId: string;
+  /** An administrator disabled the agent: no new keys can be created. */
+  disabledByAdmin?: boolean;
 }
 
-export default function AccessKeysPage({ agentId }: AccessKeyPageProps) {
+export default function AccessKeysPage({
+  agentId,
+  disabledByAdmin = false,
+}: AccessKeyPageProps) {
   const [showAccessKeyModal, setShowAccessKeyModal] = useState<boolean>(false);
   const [accessKeys, setAccessKeys] = useState<AccessKeyPublic[]>([]);
   // Todo : to be fixed in a larger refactor by mathias, hardcoded for now
@@ -51,7 +56,15 @@ export default function AccessKeysPage({ agentId }: AccessKeyPageProps) {
         <div>
           <p className="text-muted-foreground">Manage your Access keys</p>
         </div>
-        <Button onClick={() => setShowAccessKeyModal(true)}>
+        <Button
+          onClick={() => setShowAccessKeyModal(true)}
+          disabled={disabledByAdmin}
+          title={
+            disabledByAdmin
+              ? "Disabled by an administrator: new access keys can't be created"
+              : undefined
+          }
+        >
           <Plus className="mr-2 h-4 w-4" />
           Generate Access Key
         </Button>

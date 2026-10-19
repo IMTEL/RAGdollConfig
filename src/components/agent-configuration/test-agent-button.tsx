@@ -69,6 +69,12 @@ export function TestAgent({
       size={size}
       className={className}
       aria-label={computedAriaLabel}
+      disabled={agent.disabledByAdmin}
+      title={
+        agent.disabledByAdmin
+          ? "Disabled by an administrator: chat is blocked"
+          : undefined
+      }
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();

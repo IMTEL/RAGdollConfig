@@ -33,6 +33,9 @@ function AgentCard({ agent }: AgentCardProps) {
               >
                 {agent.status}
               </Badge>
+              {agent.disabledByAdmin && (
+                <Badge variant="destructive">Disabled by an administrator</Badge>
+              )}
             </div>
             <p className="text-muted-foreground">{agent.description}</p>
           </div>
