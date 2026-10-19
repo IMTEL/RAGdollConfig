@@ -1,18 +1,11 @@
 "use client";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState } from "react";
-
 import { AgentProvider } from "./agent_provider";
 
+// The QueryClientProvider lives in the (main) layout.
 export default function AgentsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const [client] = useState(() => new QueryClient());
-  return (
-    <QueryClientProvider client={client}>
-      <AgentProvider>{children}</AgentProvider>
-    </QueryClientProvider>
-  );
+  return <AgentProvider>{children}</AgentProvider>;
 }

@@ -4,10 +4,12 @@ import {
   BookOpen,
   Bot,
   ChevronDown,
+  ScrollText,
   Key,
   LogOut,
   MessageSquare,
   User,
+  Users,
   Zap,
 } from "lucide-react";
 import Link from "next/link";
@@ -25,12 +27,16 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
 } from "@/components/ui/sidebar";
+import { useAdminMe } from "@/lib/admin";
 
 const navigationItems = [
   {
@@ -55,11 +61,32 @@ const navigationItems = [
     external: true,
   },
 ];
+
+// Shown only to users with the ragdoll-admin role. Hiding them is a
+// convenience: the backend checks the role on every admin request.
+const adminNavigationItems = [
+  {
+    title: "Agents",
+    url: "/admin/agents",
+    icon: Bot,
+  },
+  {
+    title: "Users",
+    url: "/admin/users",
+    icon: Users,
+  },
+  {
+    title: "Audit log",
+    url: "/admin/audit",
+    icon: ScrollText,
+  },
+];
 import { signOut, useSession } from "@/lib/auth-client";
 
 export function AppSidebar() {
   const pathname = usePathname();
   const session = useSession();
+  const adminMe = useAdminMe();
 
   return (
     <Sidebar>
@@ -101,6 +128,33 @@ export function AppSidebar() {
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
+
+        {adminMe.data?.is_admin && (
+          <SidebarGroup className="mt-4 px-0">
+            <SidebarGroupLabel>Admin</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {adminNavigationItems.map((item) => (
+                  <SidebarMenuItem key={item.url}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={
+                        pathname === item.url ||
+                        pathname.startsWith(`${item.url}/`)
+                      }
+                      className="w-full justify-start"
+                    >
+                      <Link href={item.url} className="flex items-center gap-3">
+                        <item.icon className="h-4 w-4" />
+                        <span>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
       </SidebarContent>
 
       <SidebarFooter className="border-t p-4">
