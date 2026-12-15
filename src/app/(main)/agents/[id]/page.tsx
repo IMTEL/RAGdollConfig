@@ -72,6 +72,7 @@ import AccessKeysPage from "@/components/agent-configuration/access-key-page";
 
 import { DeleteAgent } from "@/components/agent-configuration/delete-agent-button";
 import { CollaboratorsTab } from "@/components/agent-configuration/collaborators-tab";
+import { UpdateEmbeddingsButton } from "@/components/agent-configuration/update-embeddings-button";
 
 const CHAT_WEBSITE_URL =
   process.env.NEXT_PUBLIC_CHAT_WEBSITE_URL || "http://localhost:3001";
@@ -1258,6 +1259,10 @@ export default function AgentConfigurationPage({
                   Upload and manage documents for this agent&apos;s knowledge
                   base
                 </CardDescription>
+                <UpdateEmbeddingsButton
+                  agentId={agent.databaseId}
+                  hasDocuments={agent.documents.length > 0}
+                />
               </CardHeader>
               <CardContent className="space-y-4">
                 {/* Upload Area */}
