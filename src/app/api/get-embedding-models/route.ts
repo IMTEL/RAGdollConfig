@@ -2,6 +2,7 @@ import axios, { AxiosError } from "axios";
 import { NextRequest, NextResponse } from "next/server";
 
 import { getSessionToken } from "@/lib/hooks/token";
+import { providerErrorStatus } from "@/lib/provider-error-status";
 
 const BACKEND_API_URL = process.env.BACKEND_API_URL!;
 
@@ -57,7 +58,8 @@ export async function POST(req: NextRequest) {
   } catch (error) {
     if (axios.isAxiosError(error)) {
       const axiosError = error as AxiosError<{ detail?: string }>;
-      const status = axiosError.response?.status ?? 500;
+      // A rejected provider key must not look like an expired session (see the helper).
+      const status = providerErrorStatus(axiosError.response?.status ?? 500);
       const detail = axiosError.response?.data?.detail ?? axiosError.message;
       return NextResponse.json({ error: detail }, { status });
     }
