@@ -1261,7 +1261,7 @@ export default function AgentConfigurationPage({
                 </CardDescription>
                 <UpdateEmbeddingsButton
                   agentId={agent.databaseId}
-                  hasDocuments={agent.documents.length > 0}
+                  hasDocuments={(agent.documents?.length ?? 0) > 0}
                 />
               </CardHeader>
               <CardContent className="space-y-4">
