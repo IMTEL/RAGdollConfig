@@ -20,6 +20,11 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: [
     // protect everything EXCEPT:
-    "/((?!login|api/auth|_next|favicon\\.ico|robots\\.txt|sitemap\\.xml|healthz).*)",
+    // - api/upload-document: Next.js holds a request body in memory while
+    //   middleware runs (capped by middlewareClientMaxBodySize). The route
+    //   checks the session itself (getSessionToken, 401 without one), so
+    //   skipping middleware lets uploads stream through to the backend, which
+    //   enforces the real size limit (MAX_UPLOAD_MB).
+    "/((?!login|api/auth|api/upload-document|_next|favicon\\.ico|robots\\.txt|sitemap\\.xml|healthz).*)",
   ],
 };

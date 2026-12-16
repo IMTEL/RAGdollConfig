@@ -6,10 +6,11 @@ const nextConfig = {
     '/guide': ['./src/content/user-guide.md'],
   },
   experimental: {
-    // Requests to /api/* pass through the login middleware, which cuts bodies off
-    // at 10 MB by default and breaks larger uploads (the backend then sees a
-    // truncated form and answers 422). Match nginx's client_max_body_size; the
-    // backend enforces its own MAX_UPLOAD_MB (default 50) with a clear 413.
+    // Requests that pass through the login middleware are held in memory and
+    // silently cut off at this size (10 MB by default), which turned large
+    // uploads into a 422. Uploads now skip the middleware (src/middleware.ts);
+    // this stays as headroom for other requests. The upload size limit is the
+    // backend's MAX_UPLOAD_MB.
     middlewareClientMaxBodySize: '100mb',
   },
   eslint: { ignoreDuringBuilds: true },
