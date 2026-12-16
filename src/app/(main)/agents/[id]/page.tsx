@@ -72,6 +72,7 @@ import AccessKeysPage from "@/components/agent-configuration/access-key-page";
 
 import { DeleteAgent } from "@/components/agent-configuration/delete-agent-button";
 import { CollaboratorsTab } from "@/components/agent-configuration/collaborators-tab";
+import { errorDetailText } from "@/lib/error-detail";
 import { UpdateEmbeddingsButton } from "@/components/agent-configuration/update-embeddings-button";
 
 const CHAT_WEBSITE_URL =
@@ -695,7 +696,7 @@ export default function AgentConfigurationPage({
           });
 
           if (response.status !== 200) {
-            const errorData = response.data || { detail: response.statusText };
+            const detail = errorDetailText(response.data);
 
             // Check if it's an embedding API error (401 or 400)
             if (response.status === 401) {
@@ -704,20 +705,20 @@ export default function AgentConfigurationPage({
                 show: true,
                 title: "Embedding API Authentication Failed",
                 message:
-                  errorData.detail ||
+                  detail ||
                   "The API key does not have access to the configured embedding model. Please verify your API key permissions.",
                 fileName: file.name,
               });
             } else if (
               response.status === 400 &&
-              errorData.detail?.includes("Embedding")
+              detail?.includes("Embedding")
             ) {
               // Invalid embedding model error
               setEmbeddingError({
                 show: true,
                 title: "Invalid Embedding Model",
                 message:
-                  errorData.detail ||
+                  detail ||
                   "The configured embedding model is invalid or not found. Please check the agent's embedding model configuration.",
                 fileName: file.name,
               });
@@ -727,7 +728,7 @@ export default function AgentConfigurationPage({
                 show: true,
                 title: "Upload Failed",
                 message:
-                  errorData.detail ||
+                  detail ||
                   `Failed to upload document: ${response.statusText}`,
                 fileName: file.name,
               });

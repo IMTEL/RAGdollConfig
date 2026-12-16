@@ -7,6 +7,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useCallback } from "react";
+import { errorDetailText } from "./error-detail";
 
 /*
  * Client side of the admin section. Types mirror the backend's admin
@@ -238,20 +239,7 @@ export function isForbidden(error: unknown): boolean {
 /** The backend's `detail` (or the proxy's `error`) as readable text. */
 export function adminErrorMessage(error: unknown): string {
   if (axios.isAxiosError(error)) {
-    const data = error.response?.data as
-      { detail?: unknown; error?: unknown } | undefined;
-    const detail = data?.detail ?? data?.error;
-    if (typeof detail === "string") return detail;
-    if (Array.isArray(detail)) {
-      return detail
-        .map((item) =>
-          typeof item === "object" && item && "msg" in item
-            ? String((item as { msg: unknown }).msg)
-            : String(item)
-        )
-        .join("; ");
-    }
-    return error.message;
+    return errorDetailText(error.response?.data) ?? error.message;
   }
   return error instanceof Error ? error.message : "Request failed";
 }
