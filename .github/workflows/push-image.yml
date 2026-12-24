@@ -1,5 +1,5 @@
 name: Push Image
-
+# Workflow to push image om main and dev using the existing workflow on IMPLVR Workflows
 on:
   pull_request:
   push:
