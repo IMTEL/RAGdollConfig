@@ -1,0 +1,15 @@
+name: Push Image
+
+on:
+  pull_request:
+  push:
+    branches: ["main", "dev"]
+
+jobs:
+  docker:
+    uses: IMTEL/IMPLVR-Workflows/.github/workflows/docker-publish.yml@main
+    with:
+      image_name: config
+    secrets:
+      inherit: true
+
