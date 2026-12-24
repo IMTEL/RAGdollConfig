@@ -11,5 +11,6 @@ jobs:
     with:
       image_name: config
     secrets:
-      inherit: true
+      HARBOR_USER: ${{ secrets.HARBOR_USER }}
+      HARBOR_TOKEN: ${{ secrets.HARBOR_TOKEN }}
 
